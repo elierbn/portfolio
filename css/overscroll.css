@@ -1,0 +1,20 @@
+/* Indication discrète affichée pendant un défilement forcé en butée de page (voir js/overscroll.js) :
+   un libellé et un trait qui progresse avec l'intensité du défilement. */
+.os {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 20;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  color: var(--soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.os.up { bottom: auto; top: 80px; }
+.os-t { white-space: nowrap; }
+.os-bar { width: 120px; height: 1px; background: var(--line); position: relative; }
+.os-bar::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(var(--p, 0)); transform-origin: left; }

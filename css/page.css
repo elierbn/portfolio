@@ -1,0 +1,21 @@
+/* Éléments communs aux pages intérieures (projets, étude de cas) : en-tête, conteneur, vignettes, pied de page. */
+:root{--card:#e8e6e0}
+body{font-size:1rem;line-height:1.65}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.label{font-size:1rem;color:var(--soft)}
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.bar.scrolled{border-color:var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;font-size:1rem;gap:16px}
+.bar a{color:var(--soft);transition:color .25s}
+.bar a:hover{color:var(--ink)}
+.bar .me{color:var(--ink);display:block;width:48px}
+.ph{position:relative;aspect-ratio:16/10;background:var(--card);border-radius:6px;overflow:hidden;display:grid;place-items:center;color:var(--soft);font-size:1rem;text-align:center;padding:20px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foot{display:flex;justify-content:space-between;padding:22px 0 28px;font-size:1rem;color:var(--soft);border-top:1px solid var(--line)}
+.progress{position:absolute;left:0;bottom:-1px;height:1px;background:var(--ink);width:0}
+.bar-spacer{width:40px}
+.bar .back{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--fill);color:var(--ink);transition:background .3s,color .3s}
+.bar .back:hover{background:var(--ink);color:#fff}
+.bar .back .ico{display:grid;place-items:center}
+.bar .back .ico svg{width:16px;height:16px}

@@ -4,383 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio — UX/UI Designer</title>
-<meta name="claude:search" content="Hero épurée d'un portfolio de designer UX/UI avec un logo signature manuscrite qui s'écrit au chargement. À gauche, un avatar 3D détouré façon Bitmoji attrape un ballon de foot et fait coucou une seule fois ; à droite, une présentation en typographie fine, des anecdotes personnelles qu'un bouton rond fait défiler et un micro agenda du parcours (formations et alternances). Fond blanc cassé, aucun texte en gras.">
+<meta name="description" content="Portfolio d'un designer UX/UI, étudiant en Mastère UX/UI à l'ECV Bordeaux : projets et contact.">
 <meta name="color-scheme" content="light">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-  @font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
-  :root{--bg:#f1f0ec;--ink:#1c1b19;--soft:#7a7771;--line:rgba(28,27,25,.14);--pad:clamp(20px,3.4vw,56px);--ease:cubic-bezier(.2,.75,.1,1)}
-  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-  html,body{background:var(--bg);color:var(--ink)}
-  body{font:400 15px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-  h1,h2,strong,b{font-weight:300}
-  a{color:inherit;text-decoration:none}
-  a:focus-visible,.avatar:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
-  .in{opacity:0;animation:in 1s var(--ease) forwards;animation-delay:var(--d,0s)}
-  @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.in{opacity:1}}
-</style>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/transition.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/timeline.css">
+<link rel="stylesheet" href="css/home-projets.css">
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/transition.js"></script>
 </head>
 <body>
 <main class="hero">
+  <header class="bar">
+    <a class="logo" href="#" aria-label="Accueil" ><svg class="sig" viewBox="0 0 1260 960" role="img" aria-label="ER, signature" ><defs><mask id="sigm" maskUnits="userSpaceOnUse"><rect class="sig-wipe" x="0" y="0" width="1260" height="960" fill="#fff" /></mask></defs><g mask="url(#sigm)"><g transform="translate(26 791) scale(1 -1)"><path transform="translate(0 0)" d="M61 -46Q-6 -46 -6.0 24.0Q-6 94 68.5 193.0Q143 292 254 347Q218 338 193 338Q122 338 122 393Q122 437 168.5 501.0Q215 565 287.0 625.5Q359 686 458.5 728.5Q558 771 652 771Q696 771 696 746Q696 703 595.5 625.0Q495 547 444 547Q430 547 430.0 562.5Q430 578 451.0 595.5Q472 613 477.5 613.0Q483 613 483.0 608.5Q483 604 473.5 598.0Q464 592 464.0 587.5Q464 583 468 583Q496 583 587.0 654.0Q678 725 678 752Q678 762 663 762Q580 762 485.5 715.5Q391 669 320.0 606.5Q249 544 202.0 480.0Q155 416 155 380Q155 349 191 349Q273 349 374 416Q389 425 404.5 435.5Q420 446 423.5 448.5Q427 451 430.0 451.0Q433 451 433 443V440Q433 431 356 386L330 370Q226 308 123.5 187.5Q21 67 21 6Q21 -29 62 -29Q126 -29 333 110L400 152Q407 156 415.0 156.0Q423 156 423.0 154.0Q423 152 420 150L348 106Q339 100 292.0 68.5Q245 37 225.0 24.5Q205 12 168 -8Q80 -46 63 -46Q62 -46 61 -46Z" /><path transform="translate(258.3 0)" d="M407 392 403 285Q413 272 435 272Q487 272 590.5 351.5Q694 431 777.5 531.5Q861 632 861 685Q861 726 806 726Q728 726 617.0 668.0Q506 610 397.0 519.5Q288 429 192.5 327.5Q97 226 37.5 128.5Q-22 31 -22 -30Q-22 -38 -15 -38Q14 -38 112.0 78.5Q210 195 300.5 325.5Q391 456 408 500Q411 507 414 507Q425 507 425.0 479.5Q425 452 420 445Q409 415 376 364Q299 243 157.5 96.0Q16 -51 -18 -51Q-34 -51 -34 -30Q-34 48 60.0 180.5Q154 313 284.5 435.5Q415 558 563.5 648.0Q712 738 810 738Q894 738 894 678Q894 631 842.0 557.5Q790 484 717.0 417.0Q644 350 558.0 302.0Q472 254 410 254Q405 254 402 255Q412 -41 499 -41Q529 -41 575.5 -22.5Q622 -4 654 15L686 34Q694 39 698.0 39.0Q702 39 702.0 35.5Q702 32 695 26Q681 17 659.0 3.0Q637 -11 582.0 -34.5Q527 -58 491.5 -58.0Q456 -58 432.0 -35.5Q408 -13 396 26Q373 96 373.0 191.5Q373 287 384.5 342.0Q396 397 405 397Q407 397 407 392Z" /></g></g><path class="sig-swash" d="M90 925 C 420 880, 820 860, 1200 790" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" pathLength="1" /></svg ></a>
+    <ul class="links in" style="--d:.1s">
+      <li><a href="projets.html">Projets</a></li>
+      <li><a href="#contact" data-transition>Contact</a></li>
+    </ul>
+  </header>
 
-<style>
-  .hero{position:relative;height:100vh;height:100svh;min-height:640px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-  .bar{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px var(--pad)}
-  .bar a,.bar span{font-size:14px}
-  .links{display:flex;gap:28px;list-style:none;color:var(--soft)}
-  .logo{display:block;width:86px;color:var(--ink)}
-  .sig{display:block;width:100%;height:auto;fill:currentColor}
-  .sig-wipe{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:wipe 1.5s cubic-bezier(.6,0,.25,1) .2s forwards}
-  .sig-swash{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s ease-out 1.55s forwards}
-  @keyframes wipe{to{transform:none}}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  @media (prefers-reduced-motion:reduce){.sig-wipe{transform:none}.sig-swash{stroke-dashoffset:0}}
-  .links a{transition:color .25s}
-  .links a:hover{color:var(--ink)}
-</style>
-<header class="bar">
-  <a class="logo" href="#" aria-label="Accueil"><svg class="sig" viewBox="0 0 1260 960" role="img" aria-label="ER, signature">
-<defs><mask id="sigm" maskUnits="userSpaceOnUse"><rect class="sig-wipe" x="0" y="0" width="1260" height="960" fill="#fff"/></mask></defs>
-<g mask="url(#sigm)"><g transform="translate(26 791) scale(1 -1)"><path transform="translate(0 0)" d="M61 -46Q-6 -46 -6.0 24.0Q-6 94 68.5 193.0Q143 292 254 347Q218 338 193 338Q122 338 122 393Q122 437 168.5 501.0Q215 565 287.0 625.5Q359 686 458.5 728.5Q558 771 652 771Q696 771 696 746Q696 703 595.5 625.0Q495 547 444 547Q430 547 430.0 562.5Q430 578 451.0 595.5Q472 613 477.5 613.0Q483 613 483.0 608.5Q483 604 473.5 598.0Q464 592 464.0 587.5Q464 583 468 583Q496 583 587.0 654.0Q678 725 678 752Q678 762 663 762Q580 762 485.5 715.5Q391 669 320.0 606.5Q249 544 202.0 480.0Q155 416 155 380Q155 349 191 349Q273 349 374 416Q389 425 404.5 435.5Q420 446 423.5 448.5Q427 451 430.0 451.0Q433 451 433 443V440Q433 431 356 386L330 370Q226 308 123.5 187.5Q21 67 21 6Q21 -29 62 -29Q126 -29 333 110L400 152Q407 156 415.0 156.0Q423 156 423.0 154.0Q423 152 420 150L348 106Q339 100 292.0 68.5Q245 37 225.0 24.5Q205 12 168 -8Q80 -46 63 -46Q62 -46 61 -46Z"/><path transform="translate(258.3 0)" d="M407 392 403 285Q413 272 435 272Q487 272 590.5 351.5Q694 431 777.5 531.5Q861 632 861 685Q861 726 806 726Q728 726 617.0 668.0Q506 610 397.0 519.5Q288 429 192.5 327.5Q97 226 37.5 128.5Q-22 31 -22 -30Q-22 -38 -15 -38Q14 -38 112.0 78.5Q210 195 300.5 325.5Q391 456 408 500Q411 507 414 507Q425 507 425.0 479.5Q425 452 420 445Q409 415 376 364Q299 243 157.5 96.0Q16 -51 -18 -51Q-34 -51 -34 -30Q-34 48 60.0 180.5Q154 313 284.5 435.5Q415 558 563.5 648.0Q712 738 810 738Q894 738 894 678Q894 631 842.0 557.5Q790 484 717.0 417.0Q644 350 558.0 302.0Q472 254 410 254Q405 254 402 255Q412 -41 499 -41Q529 -41 575.5 -22.5Q622 -4 654 15L686 34Q694 39 698.0 39.0Q702 39 702.0 35.5Q702 32 695 26Q681 17 659.0 3.0Q637 -11 582.0 -34.5Q527 -58 491.5 -58.0Q456 -58 432.0 -35.5Q408 -13 396 26Q373 96 373.0 191.5Q373 287 384.5 342.0Q396 397 405 397Q407 397 407 392Z"/></g></g>
-<path class="sig-swash" d="M90 925 C 420 880, 820 860, 1200 790" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" pathLength="1"/>
-</svg></a>
-  <ul class="links in" style="--d:.1s">
-    <li><a href="projet-exemple.html">Projets</a></li>
-    <li><a href="#parcours">Parcours</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</header>
-
-<style>
-  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0 var(--pad);gap:clamp(24px,4vw,80px)}
-  .left{position:relative}
-  .avatar{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;aspect-ratio:9/16;cursor:pointer}
-  .avatar canvas,.avatar img{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .avatar img{object-fit:contain}
-  .avatar.live img{opacity:0}
-</style>
-<section class="stage">
-  <div class="left">
-    <div class="avatar" id="avatar" role="button" tabindex="0" title="Rejouer" aria-label="Rejouer l'animation de mon avatar">
-      <img id="still" src="poster.webp" alt="Mon avatar 3D, veste olive et lunettes noires">
-      <canvas id="cv" width="720" height="1280"></canvas>
+  <section class="stage">
+    <div class="left">
+      <div class="avatar" id="avatar" role="button" tabindex="0" title="Rejouer" aria-label="Rejouer l'animation de mon avatar">
+        <img id="still" src="poster.webp" alt="Mon avatar 3D, veste olive et lunettes noires" width="720" height="1280">
+        <canvas id="cv" width="720" height="1280"></canvas>
+      </div>
     </div>
-  </div>
-
-<style>
-  .right{align-self:center;max-width:560px;padding-bottom:4vh}
-  .kicker{font-size:14px;color:var(--soft);margin-bottom:26px}
-  .title{font:300 clamp(32px,3.4vw,56px)/1.12 Archivo,sans-serif;letter-spacing:-.025em}
-  .title span{color:var(--soft)}
-  .lead{margin-top:26px;max-width:430px;color:var(--soft)}
-  .story{margin-top:30px;max-width:580px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
-  .story-text{font:300 clamp(21px,1.75vw,27px)/1.35 Archivo,sans-serif;letter-spacing:-.015em;transition:opacity .35s,transform .45s var(--ease)}
-  .story.swap .story-text{opacity:0;transform:translateY(8px)}
-  .story button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:border-color .25s;margin-top:2px}
-  .story button:hover{border-color:var(--ink)}
-  .story button span{display:block;transition:transform .6s var(--ease)}
-  .story button:hover span{transform:rotate(180deg)}
-  .story button.spin span{transform:rotate(360deg)}
-  .story button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
-  .to-path{display:inline-flex;align-items:center;gap:10px;margin-top:40px;font-size:14px;color:var(--soft);transition:color .25s}
-  .to-path span{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;transition:border-color .25s,transform .4s var(--ease)}
-  .to-path:hover{color:var(--ink)}
-  .to-path:hover span{border-color:var(--ink);transform:translateY(3px)}
-  .menu{margin-top:40px;list-style:none;border-top:1px solid var(--line)}
-  .menu a{display:flex;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid var(--line);font:300 clamp(18px,1.4vw,21px)/1 Archivo,sans-serif;letter-spacing:-.01em}
-  .menu i{font-style:normal;transition:transform .45s var(--ease)}
-  .menu a:hover i{transform:translateX(8px)}
-</style>
-  <div class="right">
-    <h1 class="title in" style="--d:.35s">Bonjour, je suis Prénom, designer UX/UI.</h1>
-    <div class="story in" style="--d:.55s">
-      <p class="story-text" id="story-text" aria-live="polite">Mon père note la pluie de son pluviomètre chaque jour, sur papier, depuis plus de dix ans. Je lui ai conçu une app web pour ses relevés.</p>
-      <button type="button" id="another" aria-label="Une autre anecdote" title="Une autre anecdote"><span aria-hidden="true">↻</span></button>
+    <div class="right">
+      <h1 class="title in" style="--d:.35s">Bonjour, je suis Elie, designer UX/UI.</h1>
+      <p class="lead in" style="--d:.55s">En dernière année de M2 UX/UI à l’ECV Bordeaux, je suis alternant à la Caisse d’Epargne (CEAPC) : responsable projets transformation et UX designer, je travaille sur la refonte ergonomique de l’outil de pilotage utilisé par les collaborateurs du réseau en agence.</p>
+      <a class="cta in" style="--d:.7s" href="cv.pdf" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,79.52l-56-56A12,12,0,0,0,152,20H56A20,20,0,0,0,36,40V216a20,20,0,0,0,20,20H200a20,20,0,0,0,20-20V88A12,12,0,0,0,216.49,79.52ZM160,57l23,23H160ZM60,212V44h76V92a12,12,0,0,0,12,12h48V212Zm112-80a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,132Zm0,40a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,172Z"/></svg></span>CV</a>
     </div>
-    <a class="to-path in" style="--d:.7s" href="#parcours">Voir mon parcours <span aria-hidden="true">↓</span></a>
-  </div>
-</section>
+  </section>
 
-<style>
-  .foot{display:flex;justify-content:space-between;gap:20px;padding:20px var(--pad) 24px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
-  .social{display:flex;gap:22px}
-  .social a:hover{color:var(--ink)}
-  @media (max-width:820px){
-    .hero{height:auto;min-height:0}
-    .stage{grid-template-columns:1fr;gap:28px}
-    .left{height:58svh}
-    .right{padding-bottom:12px}
-    .links{gap:18px}
-    .links{gap:16px}
-  }
-</style>
-<footer class="foot in" style="--d:.9s">
-  <span>Bordeaux, <span id="time">--:--</span></span>
-  <span class="social"><a href="#">LinkedIn</a><a href="#">Behance</a><a href="#">Instagram</a></span>
-</footer>
+  <footer class="foot in" style="--d:.9s">
+    <span class="social"><a href="#"><img class="ico-in" src="assets/logos/linkedin.png" alt="" width="20" height="20">LinkedIn</a></span>
+  </footer>
 </main>
 
-<style>
-  .tl{position:relative;height:560vh;border-top:1px solid var(--line)}
-  .tl-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-  .tl-top{position:absolute;z-index:3;top:clamp(28px,5vh,56px);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:start;gap:24px}
-  .tl-top h2{font:300 clamp(30px,3.6vw,54px)/1.05 Archivo,sans-serif;letter-spacing:-.03em}
-  .tl-hint{font-size:13px;color:var(--soft);transition:opacity .4s}
-  .tl-date{position:absolute;z-index:0;left:0;right:0;top:18%;text-align:center;font:200 clamp(70px,13vw,220px)/1 Archivo,sans-serif;letter-spacing:-.05em;color:rgba(28,27,25,.07);white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
-  .tl-stage{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 30%;z-index:1}
-  .tl-plane{position:absolute;left:0;top:56%;transform-style:preserve-3d;will-change:transform}
-  .tl-grid{position:absolute;inset:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .tl-y{position:absolute;top:-1px;bottom:-1px;border-left:1px solid rgba(28,27,25,.28)}
-  .tl-y span{position:absolute;top:-62px;left:10px;font:300 46px/1 Archivo,sans-serif;letter-spacing:-.03em;color:rgba(28,27,25,.55)}
-  .tl-m{position:absolute;top:0;height:10px;border-left:1px solid rgba(28,27,25,.16)}
-  .tl-lane{position:absolute;left:0;right:0;border-top:1px dashed rgba(28,27,25,.1)}
-  .tl-lane em{position:absolute;left:12px;top:8px;font-style:normal;font-size:12px;color:var(--soft)}
-  .tl-bar{position:absolute;height:52px;border:1.5px solid var(--ink);border-radius:5px;background:var(--bg);display:flex;align-items:center;overflow:hidden;width:0;box-shadow:0 10px 24px rgba(28,27,25,.1)}
-  .tl-bar.now{background:var(--ink);color:var(--bg)}
-  .tl-bar b{font-weight:400;font-size:17px;padding:0 16px;white-space:nowrap}
-  .tl-dash{position:absolute;height:52px;border:1.5px dashed var(--ink);border-left:0;border-radius:0 5px 5px 0;opacity:0;transition:opacity .4s}
-  .tl-head{position:absolute;top:-30px;bottom:-30px;width:2px;margin-left:-1px;background:#7d8f2c}
-  .tl-head::before{content:"";position:absolute;top:-7px;left:-6px;width:14px;height:14px;border-radius:50%;background:#7d8f2c}
-  .tl-today{position:absolute;top:-30px;bottom:-30px;border-left:1.5px dashed #7d8f2c;opacity:0;transition:opacity .4s}
-  .tl-today span{position:absolute;bottom:-30px;left:0;transform:translateX(-50%);font-size:13px;color:#fff;background:#7d8f2c;padding:3px 10px;border-radius:999px;white-space:nowrap}
-
-  .tl-cards{position:absolute;z-index:3;left:var(--pad);bottom:clamp(24px,5vh,56px);width:min(360px,calc(100% - 2 * var(--pad)));list-style:none;display:grid;gap:10px}
-  .tl-card{background:rgba(241,240,236,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:8px;padding:14px 16px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s var(--ease),border-color .3s}
-  .tl-card.on{opacity:1;transform:none}
-  .tl-card.active{border-color:var(--ink)}
-  .tl-card small{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--soft)}
-  .tl-card h3{font:300 21px/1.2 Archivo,sans-serif;letter-spacing:-.01em;margin-top:6px}
-  .tl-card p{font-size:14px;color:var(--soft);margin-top:2px}
-  .tl-cards.done{width:auto;right:var(--pad);grid-template-columns:repeat(4,minmax(0,1fr))}
-  .tl-note{position:absolute;z-index:3;right:var(--pad);top:clamp(80px,12vh,120px);font-size:12px;color:var(--soft)}
-  @media (max-width:820px){
-    .tl{height:480vh}
-    .tl-plane{top:46%}
-    .tl-y span{font-size:30px;top:-44px}
-    .tl-bar b{font-size:14px;padding:0 10px}
-    .tl-cards{gap:6px}
-    .tl-card{padding:10px 12px}
-    .tl-card h3{font-size:17px}
-    .tl-card:not(.active){display:none}
-    .tl-cards.done{grid-template-columns:1fr 1fr}
-    .tl-cards.done .tl-card{display:block}
-    .tl-cards.done .tl-card p{display:none}
-    .tl-note{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){.tl{height:auto}.tl-pin{position:relative;height:100svh}}
-</style>
 <section class="tl" id="parcours">
   <div class="tl-pin">
     <div class="tl-top">
-      <h2>Mon parcours</h2>
-      <p class="tl-hint" id="tl-hint">Fais défiler pour remonter le temps ↓</p>
+      <div>
+        <h2>Mon parcours</h2>
+        <ul class="tl-legend"><li>Formation</li><li class="exp">Expérience professionnelle</li></ul>
+      </div>
     </div>
-    <div class="tl-date" id="tl-date" aria-hidden="true"></div>
-    <div class="tl-stage" aria-hidden="true">
-      <div class="tl-plane" id="tl-plane"></div>
-    </div>
+    <div class="tl-stage" aria-hidden="true"><div class="tl-plane" id="tl-plane"></div></div>
     <ol class="tl-cards" id="tl-cards"></ol>
-    <p class="tl-note" id="tl-note"></p>
   </div>
 </section>
 
-<script>
-{
-  /* ---- Parcours : modifie les dates ici (format AAAA-MM) ---- */
-  const DATES_A_VERIFIER = true; // passe à false quand les dates sont exactes
-  const START = '2022-01', END = '2027-12';
-  const ITEMS = [
-    { type: 'Formation',  titre: 'BUT MMI',       role: 'Métiers du multimédia et de l’internet', debut: '2022-09', fin: '2025-06', lane: 0 },
-    { type: 'Alternance', titre: 'UP2TECH',       role: 'Agence web, en 3e année de BUT',          debut: '2024-09', fin: '2025-08', lane: 1 },
-    { type: 'Formation',  titre: 'Mastère UX/UI', role: 'ECV Bordeaux',                             debut: '2025-09', fin: '2027-06', lane: 0 },
-    { type: 'Alternance', titre: 'CEAPC',         role: 'Alternance pendant le Mastère',            debut: '2025-09', fin: '2027-06', lane: 1 }
-  ];
-  const LANES = ['Formation', 'Alternance'];
-  /* ------------------------------------------------------------ */
-
-  const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-  const toN = s => { const [y, m] = s.split('-').map(Number); return y * 12 + (m - 1); };
-  const A = toN(START), Z = toN(END) + 1, SPAN = Z - A;
-  const d = new Date(), NOW = d.getFullYear() * 12 + d.getMonth() + d.getDate() / 31;
-  const label = n => `${MOIS[Math.floor(n) % 12]} ${Math.floor(Math.floor(n) / 12)}`;
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-  const sec = document.getElementById('parcours'), plane = document.getElementById('tl-plane');
-  const dateEl = document.getElementById('tl-date'), hint = document.getElementById('tl-hint');
-  const cardsEl = document.getElementById('tl-cards');
-  if (DATES_A_VERIFIER) document.getElementById('tl-note').textContent = 'Dates indicatives, à vérifier.';
-
-  let M, LANE, W, H, bars = [], dashes = [], head, today, cards = [];
-  function build(){
-    const narrow = innerWidth < 820;
-    M = narrow ? 22 : 42;                // pixels par mois sur le plan
-    LANE = narrow ? 88 : 110;
-    W = SPAN * M; H = LANES.length * LANE;
-    plane.style.width = W + 'px'; plane.style.height = H + 'px'; plane.style.marginTop = (-H / 2) + 'px';
-    let html = '<div class="tl-grid">';
-    for (let n = A; n <= Z; n++) {
-      const x = (n - A) * M;
-      html += n % 12 === 0 ? `<div class="tl-y" style="left:${x}px"><span>${n / 12}</span></div>` : `<div class="tl-m" style="left:${x}px"></div>`;
-    }
-    LANES.forEach((l, i) => { html += `<div class="tl-lane" style="top:${i * LANE}px"><em>${l}</em></div>`; });
-    html += '</div>';
-    ITEMS.forEach((it, i) => {
-      const x = (toN(it.debut) - A) * M, y = it.lane * LANE + (LANE - 52) / 2 + 8;
-      html += `<div class="tl-bar${toN(it.debut) <= NOW && NOW < toN(it.fin) + 1 ? ' now' : ''}" data-i="${i}" style="left:${x}px;top:${y}px"><b>${esc(it.titre)}</b></div>`;
-      html += `<div class="tl-dash" data-i="${i}" style="top:${y}px"></div>`;
-    });
-    html += `<div class="tl-today" style="left:${(NOW - A) * M}px"><span>Aujourd'hui</span></div><div class="tl-head"></div>`;
-    plane.innerHTML = html;
-    bars = [...plane.querySelectorAll('.tl-bar')]; dashes = [...plane.querySelectorAll('.tl-dash')];
-    head = plane.querySelector('.tl-head'); today = plane.querySelector('.tl-today');
-    cardsEl.innerHTML = ITEMS.map(it => {
-      const cur = toN(it.debut) <= NOW && NOW < toN(it.fin) + 1;
-      return `<li class="tl-card"><small><span>${esc(it.type)}</span><span>${label(toN(it.debut))} → ${cur ? 'aujourd’hui' : label(toN(it.fin))}</span></small><h3>${esc(it.titre)}</h3><p>${esc(it.role)}</p></li>`;
-    }).join('');
-    cards = [...cardsEl.children];
-    frame();
-  }
-
-  let ticking = false;
-  function frame(){
-    ticking = false;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const r = sec.getBoundingClientRect();
-    const total = sec.offsetHeight - innerHeight;
-    const p = reduce ? 1 : clamp(-r.top / Math.max(total, 1), 0, 1);
-    const pa = clamp(p / .74, 0, 1);              // 1re phase : le temps avance
-    const pb = ease(clamp((p - .78) / .2, 0, 1)); // 2e phase : le plan se redresse
-    const startN = toN('2022-06');
-    const t = lerp(startN, NOW, pa);              // date du « curseur »
-    const px = (t - A) * M;
-
-    // Barres : se déploient jusqu'au curseur, puis entières à la fin
-    ITEMS.forEach((it, i) => {
-      const s = toN(it.debut), f = toN(it.fin) + 1, cur = s <= NOW && NOW < f;
-      const until = Math.min(t, cur ? NOW : f);
-      const grown = clamp(until - s, 0, f - s);
-      bars[i].style.width = grown * M + 'px';
-      bars[i].style.opacity = grown > 0 ? 1 : 0;
-      const dash = dashes[i];
-      if (cur) { dash.style.left = (NOW - A) * M + 'px'; dash.style.width = (f - NOW) * M + 'px'; dash.style.opacity = pb; }
-      cards[i].classList.toggle('on', t >= s || pb > 0);
-      cards[i].classList.toggle('active', pb === 0 && t >= s && t < f + .5 && !ITEMS.some((o, j) => j > i && t >= toN(o.debut)));
-    });
-    cardsEl.classList.toggle('done', pb > .5);
-
-    // Caméra : vue rasante qui suit le curseur, puis vue de face de toute la frise
-    const vw = innerWidth, fit = (vw - 2 * Math.min(56, vw * .05)) / W;
-    const pivot = lerp(px, W / 2, pb);
-    const ang = lerp(64, 0, pb), yaw = lerp(-14, 0, pb), sc = lerp(1, fit, pb);
-    const ty = lerp(innerHeight * .08, -innerHeight * .1, pb);
-    plane.style.transformOrigin = `${pivot}px ${H / 2}px`;
-    plane.style.transform = `translate3d(${vw / 2 - pivot}px, ${ty}px, 0) rotateX(${ang}deg) rotateY(${yaw}deg) scale(${sc})`;
-    head.style.left = px + 'px'; head.style.opacity = 1 - pb;
-    today.style.opacity = pb;
-    dateEl.textContent = label(t);
-    dateEl.style.opacity = 1 - pb;
-    hint.style.opacity = p > .02 ? 0 : 1;
-  }
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-  addEventListener('scroll', req, { passive: true });
-  let rw = innerWidth;
-  addEventListener('resize', () => { if ((rw < 820) !== (innerWidth < 820)) { rw = innerWidth; build(); } else req(); });
-  build();
-}
-</script>
-
-<script>
-{
-  // Anecdotes : ajoute, retire ou réordonne librement
-  const STORIES = [
-    "Mon père note la pluie de son pluviomètre chaque jour, sur papier, depuis plus de dix ans. Je lui ai conçu une app web pour ses relevés.",
-    "Je conçois une interface pour lunettes connectées qui montre aux grimpeurs, au pied de la falaise, où se trouvent les prises faciles et difficiles.",
-    "Je m'attaque à la sole d'un four à pain en brique de 1,80 m de diamètre."
-  ];
-  {
-    let i = 0, turn = 0;
-    const story = document.querySelector('.story'), txt = document.getElementById('story-text'), btn = document.getElementById('another'), ico = btn.querySelector('span');
-    btn.addEventListener('click', () => {
-      i = (i + 1) % STORIES.length;
-      turn += 360; ico.style.transform = `rotate(${turn}deg)`;
-      story.classList.add('swap');
-      setTimeout(() => { txt.textContent = STORIES[i]; story.classList.remove('swap'); }, 320);
-    });
-  }
-
-  // Horloge locale
-  const time = document.getElementById('time');
-  const fmt = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
-  const tick = () => { time.textContent = fmt.format(new Date()); };
-  tick(); setInterval(tick, 15000);
-
-  // ---- Avatar : vidéo détourée (couleur à gauche, transparence à droite), rendue en WebGL ----
-  const avatar = document.getElementById('avatar');
-  const canvas = document.getElementById('cv');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true });
-  const video = document.createElement('video');
-  video.src = 'bitmoji-alpha.mp4'; video.muted = true; video.playsInline = true; video.preload = 'auto';
-  video.setAttribute('playsinline', '');
-
-  let draw = null;
-  if (gl) {
-    const vs = 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-    const fs = 'precision mediump float;varying vec2 uv;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(uv.x*.5,uv.y)).rgb;float a=texture2D(t,vec2(uv.x*.5+.5,uv.y)).r*smoothstep(0.,.1,uv.x)*smoothstep(1.,.9,uv.x)*smoothstep(1.,.97,uv.y);gl_FragColor=vec4(c*a,a);}';
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const prog = gl.createProgram();
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
-    gl.linkProgram(prog); gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    draw = () => {
-      try {
-        gl.viewport(0, 0, canvas.width, canvas.height);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
-        gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        avatar.classList.add('live');
-      } catch (e) {}
-    };
-  }
-
-  let raf = null;
-  const loop = () => {
-    draw && draw();
-    raf = (!video.paused && !video.ended) ? requestAnimationFrame(loop) : null;
-  };
-  function playOnce(){
-    if (!draw) return;
-    video.currentTime = 0;
-    const p = video.play();
-    if (p && p.then) p.then(() => { if (!raf) loop(); }).catch(() => {});
-  }
-  video.addEventListener('ended', () => { draw && draw(); });
-
-  if (reduce || !draw) {
-    document.getElementById('still').src = 'last.webp';
-  } else {
-    video.addEventListener('loadeddata', () => { draw(); setTimeout(playOnce, 600); }, { once: true });
-    video.load();
-  }
-
-  // Clic ou Entrée sur l'avatar : il refait coucou
-  const replay = () => { if (video.paused || video.ended) playOnce(); };
-  avatar.addEventListener('click', replay);
-  avatar.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
-}
-</script>
+<section class="hp" id="projets">
+ <div class="hp-pin">
+  <div class="hp-top">
+    <h2>Mes projets</h2>
+    <a class="hp-all" href="projets.html">Tous les projets <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M100,36H56A20,20,0,0,0,36,56v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,100,36ZM96,96H60V60H96ZM200,36H156a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,200,36Zm-4,60H160V60h36Zm-96,40H56a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V156A20,20,0,0,0,100,136Zm-4,60H60V160H96Zm104-60H156a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V156A20,20,0,0,0,200,136Zm-4,60H160V160h36Z"/></svg></span></a>
+  </div>
+  <ul class="hp-list" id="hp-list"></ul>
+ </div>
+</section>
 </body>
 </html>

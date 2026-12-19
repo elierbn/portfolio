@@ -1,0 +1,23 @@
+/* Page « Projets » : grille de cartes de même taille, séparées par de fins traits. */
+.intro { padding: clamp(48px, 8vw, 110px) 0 clamp(32px, 5vw, 64px); }
+.intro h1 { font: 300 clamp(36px, 5vw, 76px) / 1.06 "Hanken Grotesk", sans-serif; letter-spacing: -0.025em; }
+
+/* Traits : haut et gauche sur la grille, droite et bas sur chaque carte */
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr; /* toutes les lignes (donc toutes les cartes) ont la même hauteur */
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  margin-bottom: clamp(48px, 7vw, 96px);
+}
+.grid li { display: flex; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.card { display: flex; flex-direction: column; width: 100%; padding: clamp(16px, 2vw, 28px); transition: background 0.3s; }
+.card:hover { background: rgba(28, 27, 25, 0.04); }
+.card .ph { margin-bottom: 20px; }
+.card h2 { font: 300 clamp(22px, 2vw, 30px) / 1.2 "Hanken Grotesk", sans-serif; letter-spacing: -0.025em; margin: 6px 0 8px; }
+.card p { color: var(--soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }

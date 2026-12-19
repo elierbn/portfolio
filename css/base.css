@@ -1,0 +1,59 @@
+/* Styles communs à toutes les pages : polices, variables, reset, signature « ER ». */
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url(../fonts/hanken-grotesk.woff2) format("woff2");
+  font-weight: 300 400;
+  font-display: swap;
+}
+
+:root {
+  --bg: #fff;
+  --ink: #1c1b19;
+  --soft: #77746e;
+  --line: rgba(28, 27, 25, 0.14);
+  --fill: #f3f3f0; /* aplat gris clair : remplace les contours fins */
+  --accent: #7d8f2c;
+  --pad: clamp(20px, 3.4vw, 56px);
+  --ease: cubic-bezier(0.2, 0.75, 0.1, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html, body { background: var(--bg); color: var(--ink); }
+body {
+  font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+/* Aucun texte en gras : les titres sont en Hanken Grotesk 300 */
+h1, h2, h3, strong, b { font-weight: 300; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+/* Apparition au chargement ; délai via style="--d:.3s" */
+.in { opacity: 0; animation: in 1s var(--ease) forwards; animation-delay: var(--d, 0s); }
+@keyframes in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Signature « ER » : s'écrit au chargement */
+.sig { display: block; width: 100%; height: auto; fill: currentColor; }
+.sig-wipe {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: wipe 1.5s cubic-bezier(0.6, 0, 0.25, 1) 0.2s forwards;
+}
+.sig-swash {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.6s ease-out 1.55s forwards;
+}
+@keyframes wipe { to { transform: none; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .in { opacity: 1; }
+  .sig-wipe { transform: none; }
+  .sig-swash { stroke-dashoffset: 0; }
+}
