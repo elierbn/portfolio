@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude de cas — Portfolio</title>
+<meta name="claude:search" content="Template de page projet pour un portfolio de designer UX/UI, structuré en problème, démarche, solution et résultats. Résumé en bref, chiffres clés, insights de recherche, décisions de design avec comparateur avant/après, itérations, barres de résultats avant/après et apprentissages. Style épuré, typographie fine, fond blanc cassé.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+  @font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+  :root{--bg:#f1f0ec;--card:#e8e6e0;--ink:#1c1b19;--soft:#77746e;--line:rgba(28,27,25,.14);--good:#56651f;--pad:clamp(20px,3.4vw,56px);--ease:cubic-bezier(.2,.75,.1,1)}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  html,body{background:var(--bg);color:var(--ink)}
+  body{font:400 16px/1.65 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  h1,h2,h3,strong,b{font-weight:300}
+  .serif{font-family:Archivo,sans-serif;font-weight:300;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,input:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+  img{display:block;width:100%;height:auto}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+  .label{font-size:13px;color:var(--soft)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+  .bar{position:sticky;top:0;z-index:10;background:rgba(241,240,236,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  .bar.scrolled{border-color:var(--line)}
+  .bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;font-size:14px;gap:16px}
+  .bar a{color:var(--soft);transition:color .25s}
+  .bar a:hover{color:var(--ink)}
+  .bar .me{color:var(--ink);display:block;width:62px}
+  .sig{display:block;width:100%;height:auto;fill:currentColor}
+  .progress{position:absolute;left:0;bottom:-1px;height:1px;background:var(--ink);width:0}
+</style>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a href="index.html">← Tous les projets</a>
+    <a class="me" href="index.html" aria-label="Accueil"><svg class="sig" viewBox="0 0 1260 960" role="img" aria-label="ER, signature">
+<defs><mask id="sigm" maskUnits="userSpaceOnUse"><rect class="sig-wipe" x="0" y="0" width="1260" height="960" fill="#fff"/></mask></defs>
+<g mask="url(#sigm)"><g transform="translate(26 791) scale(1 -1)"><path transform="translate(0 0)" d="M61 -46Q-6 -46 -6.0 24.0Q-6 94 68.5 193.0Q143 292 254 347Q218 338 193 338Q122 338 122 393Q122 437 168.5 501.0Q215 565 287.0 625.5Q359 686 458.5 728.5Q558 771 652 771Q696 771 696 746Q696 703 595.5 625.0Q495 547 444 547Q430 547 430.0 562.5Q430 578 451.0 595.5Q472 613 477.5 613.0Q483 613 483.0 608.5Q483 604 473.5 598.0Q464 592 464.0 587.5Q464 583 468 583Q496 583 587.0 654.0Q678 725 678 752Q678 762 663 762Q580 762 485.5 715.5Q391 669 320.0 606.5Q249 544 202.0 480.0Q155 416 155 380Q155 349 191 349Q273 349 374 416Q389 425 404.5 435.5Q420 446 423.5 448.5Q427 451 430.0 451.0Q433 451 433 443V440Q433 431 356 386L330 370Q226 308 123.5 187.5Q21 67 21 6Q21 -29 62 -29Q126 -29 333 110L400 152Q407 156 415.0 156.0Q423 156 423.0 154.0Q423 152 420 150L348 106Q339 100 292.0 68.5Q245 37 225.0 24.5Q205 12 168 -8Q80 -46 63 -46Q62 -46 61 -46Z"/><path transform="translate(258.3 0)" d="M407 392 403 285Q413 272 435 272Q487 272 590.5 351.5Q694 431 777.5 531.5Q861 632 861 685Q861 726 806 726Q728 726 617.0 668.0Q506 610 397.0 519.5Q288 429 192.5 327.5Q97 226 37.5 128.5Q-22 31 -22 -30Q-22 -38 -15 -38Q14 -38 112.0 78.5Q210 195 300.5 325.5Q391 456 408 500Q411 507 414 507Q425 507 425.0 479.5Q425 452 420 445Q409 415 376 364Q299 243 157.5 96.0Q16 -51 -18 -51Q-34 -51 -34 -30Q-34 48 60.0 180.5Q154 313 284.5 435.5Q415 558 563.5 648.0Q712 738 810 738Q894 738 894 678Q894 631 842.0 557.5Q790 484 717.0 417.0Q644 350 558.0 302.0Q472 254 410 254Q405 254 402 255Q412 -41 499 -41Q529 -41 575.5 -22.5Q622 -4 654 15L686 34Q694 39 698.0 39.0Q702 39 702.0 35.5Q702 32 695 26Q681 17 659.0 3.0Q637 -11 582.0 -34.5Q527 -58 491.5 -58.0Q456 -58 432.0 -35.5Q408 -13 396 26Q373 96 373.0 191.5Q373 287 384.5 342.0Q396 397 405 397Q407 397 407 392Z"/></g></g>
+<path class="sig-swash" d="M90 925 C 420 880, 820 860, 1200 790" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" pathLength="1"/>
+</svg></a>
+    <a id="next-top" href="#">Projet suivant →</a>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<style>
+  .intro{padding-top:clamp(48px,8vw,110px);padding-bottom:40px}
+  .intro h1{font:300 clamp(36px,5vw,76px)/1.06 Archivo,sans-serif;letter-spacing:-.035em;max-width:15em;margin:18px 0 26px}
+  .intro .lead{font-size:clamp(17px,1.3vw,19px);color:var(--soft);max-width:640px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+  .meta dd{margin-top:4px;font-size:15px}
+  .cover{margin-top:56px}
+  .ph{position:relative;aspect-ratio:16/10;background:var(--card);border-radius:6px;overflow:hidden;display:grid;place-items:center;color:var(--soft);font-size:13px;text-align:center;padding:20px}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cap{font-size:13px;color:var(--soft);margin-top:12px}
+  .sample{font-size:12px;color:var(--soft);margin-top:10px}
+</style>
+<section class="intro wrap" id="intro"></section>
+
+<style>
+  .brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding:64px 0}
+  .brief div{border-top:1px solid var(--ink);padding-top:18px}
+  .brief p{margin-top:12px;font:300 clamp(19px,1.5vw,23px)/1.35 Archivo,sans-serif;letter-spacing:-.01em}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(20px,3vw,48px);padding:56px 0 72px;border-top:1px solid var(--line)}
+  .kpi .v{font:300 clamp(48px,5.6vw,88px)/1 Archivo,sans-serif;letter-spacing:-.04em;color:var(--good)}
+  .kpi .l{margin-top:14px;font-size:16px}
+  .kpi .d{margin-top:4px;font-size:13px;color:var(--soft)}
+  @media (max-width:760px){.brief{grid-template-columns:1fr}}
+</style>
+<section class="wrap" aria-label="En bref">
+  <div class="brief" id="brief"></div>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<style>
+  .body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,5vw,96px);border-top:1px solid var(--line);padding-top:24px}
+  .toc{position:sticky;top:96px;align-self:start;list-style:none;font-size:14px}
+  .toc a{display:block;padding:6px 0;color:var(--soft);transition:color .25s,padding .35s var(--ease)}
+  .toc a.on{color:var(--ink);padding-left:12px;border-left:1px solid var(--ink)}
+  .chap{padding:56px 0 88px;border-bottom:1px solid var(--line)}
+  .chap:last-child{border-bottom:0}
+  .chap h2{font:300 clamp(28px,3vw,46px)/1.12 Archivo,sans-serif;letter-spacing:-.03em;margin:14px 0 26px;max-width:18em}
+  .chap > p{max-width:660px;color:#3d3b38}
+  .chap > p + p{margin-top:16px}
+  .quote{margin:44px 0;padding-left:24px;border-left:1px solid var(--ink);max-width:640px}
+  .quote p{font:300 clamp(21px,1.8vw,27px)/1.35 Archivo,sans-serif;letter-spacing:-.015em}
+  .quote cite{display:block;margin-top:12px;font-style:normal;font-size:13px;color:var(--soft)}
+  .hmw{margin:44px 0 0;padding:28px 30px;background:var(--card);border-radius:6px;max-width:720px}
+  .hmw p{margin-top:8px;font:300 clamp(20px,1.7vw,25px)/1.35 Archivo,sans-serif;letter-spacing:-.015em}
+  .list{list-style:none;margin-top:36px;max-width:720px}
+  .list li{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+  .list li span:first-child{color:var(--ink)}
+  .list li span:last-child{color:var(--soft)}
+  .insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px}
+  .insight{background:var(--card);border-radius:6px;padding:26px}
+  .insight h3{font:300 21px/1.3 Archivo,sans-serif;letter-spacing:-.01em;margin:8px 0 10px}
+  .insight p{font-size:15px;color:#4a4845}
+  @media (max-width:900px){.bar .wrap > a:not(.me){font-size:13px}.body{grid-template-columns:1fr}.toc{display:none}.list li{grid-template-columns:1fr;gap:2px}}
+</style>
+<div class="wrap body">
+  <nav aria-label="Sommaire"><ul class="toc" id="toc"></ul></nav>
+  <article id="chapters">
+
+    <section class="chap" id="probleme"></section>
+    <section class="chap" id="demarche"></section>
+
+<style>
+  .decision{margin-top:64px}
+  .decision:first-of-type{margin-top:40px}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:24px;max-width:860px}
+  .steps div{border-top:1px solid var(--line);padding-top:14px}
+  .steps p{margin-top:6px;font-size:15px;color:#3d3b38}
+  .decision h3{font:300 clamp(22px,2vw,30px)/1.2 Archivo,sans-serif;letter-spacing:-.02em;margin-bottom:22px}
+  .ba{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--card);user-select:none;touch-action:pan-y}
+  .ba .ph{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}
+  .ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+  .ba .after.ph{background:#dcdad3;justify-items:end;padding-right:8%}
+  .ba .ph:not(.after){justify-items:start;padding-left:8%}
+  .ba .tag{position:absolute;top:14px;font-size:12px;background:rgba(241,240,236,.9);padding:4px 10px;border-radius:999px;z-index:2}
+  .ba .tag.b{left:14px}.ba .tag.a{right:14px}
+  .ba .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;background:var(--ink);z-index:2;pointer-events:none}
+  .ba .line::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--bg);border:1px solid var(--ink);display:grid;place-items:center;font-size:14px}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+  .iters{list-style:none;margin-top:36px;max-width:860px}
+  .iters li{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid var(--line);font-size:15px}
+  .iters li span:first-child{color:var(--soft)}
+  .iters li span:last-child{color:var(--soft)}
+  @media (max-width:760px){.steps{grid-template-columns:1fr}.iters li{grid-template-columns:1fr;gap:4px}}
+</style>
+    <section class="chap" id="solution"></section>
+
+<style>
+  .results{margin-top:40px;max-width:860px}
+  .res{padding:22px 0;border-top:1px solid var(--line)}
+  .res-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
+  .res-head span:last-child{font:300 26px/1 Archivo,sans-serif;letter-spacing:-.02em;color:var(--good);white-space:nowrap}
+  .row{display:grid;grid-template-columns:64px minmax(0,1fr) 90px;gap:14px;align-items:center;font-size:13px;color:var(--soft);margin-top:8px}
+  .track{height:8px;background:rgba(28,27,25,.07);border-radius:99px;overflow:hidden}
+  .fill{height:100%;border-radius:99px;background:#b9b6ae;width:0;transition:width 1.2s var(--ease)}
+  .row.after .fill{background:var(--ink)}
+  .row b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+  .method{margin-top:26px;font-size:13px;color:var(--soft);max-width:660px}
+</style>
+    <section class="chap" id="resultats"></section>
+    <section class="chap" id="apprentissages"></section>
+  </article>
+</div>
+
+<style>
+  .next{display:block;margin-top:40px;border-top:1px solid var(--ink);padding:clamp(48px,7vw,96px) 0}
+  .next .t{display:flex;justify-content:space-between;align-items:center;gap:24px;font:300 clamp(34px,5vw,72px)/1.05 Archivo,sans-serif;letter-spacing:-.035em;margin-top:14px}
+  .next i{font-style:normal;transition:transform .5s var(--ease)}
+  .next:hover i{transform:translateX(14px)}
+  .foot{display:flex;justify-content:space-between;padding:22px 0 28px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+</style>
+<div class="wrap">
+  <a class="next" id="next" href="#"></a>
+  <footer class="foot"><span>Designer UX/UI · Bordeaux</span><a href="#intro">Haut de page ↑</a></footer>
+</div>
+
+<script>
+{
+/* =====================================================================
+   CONTENU DU PROJET — pour un nouveau projet : duplique ce fichier
+   et remplace uniquement cet objet. Laisse src: '' tant que tu n'as
+   pas de capture : un emplacement gris s'affiche à la place.
+   ===================================================================== */
+const PROJET = {
+  exemple: true, // passe à false quand le contenu est réel
+  type: 'Application mobile · Projet personnel · 2026',
+  titre: 'Réserver un terrain de foot en une minute au lieu de deux',
+  contexte: "Kickoff est une application de réservation de terrains de foot à 5. Les joueurs abandonnaient la réservation en cours de route : trop d'étapes, des créneaux difficiles à comparer et un paiement à partager entre amis qui se faisait en dehors de l'app.",
+  meta: [
+    ['Rôle', 'UX/UI designer (solo)'],
+    ['Durée', '6 semaines'],
+    ['Équipe', '1 développeur, 1 PO'],
+    ['Outils', 'Figma, Maze, Hotjar'],
+    ['Livrables', 'Recherche, wireframes, UI, prototype testé']
+  ],
+  couverture: { src: '', alt: "Écran d'accueil de Kickoff", legende: 'Écran de recherche de créneaux, version finale.' },
+
+  enBref: {
+    probleme: '62 % des réservations commencées n’allaient pas jusqu’au paiement.',
+    solution: 'Un parcours en 3 étapes, une vue des créneaux par horaire et un paiement partagé intégré.',
+    resultat: 'Temps de réservation divisé par deux et taux de finalisation de 38 % à 71 % en test.'
+  },
+
+  chiffres: [
+    { valeur: '−52 %', label: 'de temps pour réserver', detail: '2 min 10 → 1 min 02, médiane sur 8 tests' },
+    { valeur: '+33 pts', label: 'de réservations finalisées', detail: '38 % → 71 %, test non modéré sur Maze' },
+    { valeur: '84/100', label: 'score d’utilisabilité (SUS)', detail: 'contre 58 pour l’ancienne version' }
+  ],
+
+  probleme: {
+    titre: 'Les joueurs voulaient réserver vite, l’app les faisait réfléchir.',
+    textes: [
+      "L'ancienne application demandait 7 écrans pour réserver : choix du club, du terrain, de la date, du créneau, des options, du récapitulatif puis du paiement. Les créneaux libres n'étaient visibles qu'un terrain à la fois.",
+      "Côté business, chaque réservation abandonnée était un terrain vide. Les clubs partenaires remontaient aussi que les joueurs réservaient de plus en plus par téléphone."
+    ],
+    citation: { texte: '« Je veux juste savoir où je peux jouer mardi soir, pas visiter tous les clubs un par un. »', auteur: 'Thomas, 27 ans, joue 2 fois par semaine' },
+    hmw: 'Comment permettre à un joueur de trouver et réserver un créneau pour son équipe en moins d’une minute ?',
+    contraintes: [
+      ['Technique', 'Garder l’API de réservation existante des clubs.'],
+      ['Business', 'Ne pas supprimer les options payantes (chasubles, ballon).'],
+      ['Délai', '6 semaines, de la recherche au prototype testé.']
+    ]
+  },
+
+  demarche: {
+    titre: 'Comprendre où et pourquoi les joueurs abandonnaient.',
+    texte: "J'ai croisé les données d'usage avec des entretiens pour comprendre ce qui bloquait, avant de dessiner quoi que ce soit.",
+    methodes: [
+      ['Analyse de funnel', 'Hotjar : 54 % des abandons à l’écran de choix du créneau.'],
+      ['Entretiens', '6 joueurs réguliers, 30 minutes chacun.'],
+      ['Benchmark', '5 apps de réservation (sport, resto, coiffeur).'],
+      ['Test de l’existant', '5 tests modérés sur l’ancienne version.']
+    ],
+    insights: [
+      { titre: 'On choisit un horaire avant un lieu', texte: '5 joueurs sur 6 partent de « mardi 20 h » et acceptent n’importe quel club à moins de 15 minutes.' },
+      { titre: 'Le paiement bloque l’équipe', texte: 'L’organisateur avance l’argent puis relance ses amis : il hésite à valider sans être remboursé.' },
+      { titre: 'Les options font douter', texte: 'L’écran d’options est perçu comme une étape obligatoire et payante.' }
+    ]
+  },
+
+  solution: {
+    titre: 'Trois décisions de design, chacune tirée d’un insight.',
+    decisions: [
+      {
+        titre: 'Une recherche par horaire, tous clubs confondus',
+        insight: 'Les joueurs pensent « quand » avant « où ».',
+        decision: 'La recherche démarre par le jour et l’heure, puis liste tous les terrains libres triés par distance.',
+        avant: { src: '', label: 'Avant : choix du club en premier' },
+        apres: { src: '', label: 'Après : créneaux de tous les clubs' }
+      },
+      {
+        titre: 'Le paiement partagé directement dans l’app',
+        insight: 'L’organisateur hésite à avancer l’argent pour toute l’équipe.',
+        decision: 'L’organisateur réserve en payant sa part et envoie un lien aux autres joueurs, qui paient la leur.',
+        avant: { src: '', label: 'Avant : paiement total par une personne' },
+        apres: { src: '', label: 'Après : chacun paie sa part' }
+      },
+      {
+        titre: 'Les options déplacées dans le récapitulatif',
+        insight: 'L’écran d’options faisait croire à une étape payante obligatoire.',
+        decision: 'Les options deviennent une ligne facultative du récapitulatif : 7 écrans passent à 3.',
+        avant: { src: '', label: 'Avant : écran d’options dédié' },
+        apres: { src: '', label: 'Après : options dans le récap' }
+      }
+    ],
+    iterations: [
+      ['Version 1', 'Carte des clubs en écran principal.', 'Abandonnée : 4 testeurs sur 5 cherchaient la liste des horaires.'],
+      ['Version 2', 'Liste par horaire avec filtre de distance.', 'Retenue : trouvée en 9 s en moyenne.'],
+      ['Version 3', 'Lien de paiement partagé ajouté.', 'Ajouté après 3 retours sur le remboursement entre amis.']
+    ]
+  },
+
+  resultats: {
+    titre: 'Un parcours deux fois plus rapide, et des réservations qui vont au bout.',
+    mesures: [
+      { label: 'Temps pour réserver', avant: 130, apres: 62, unite: 's', mieux: 'bas' },
+      { label: 'Réservations finalisées', avant: 38, apres: 71, unite: '%', mieux: 'haut' },
+      { label: 'Nombre d’écrans', avant: 7, apres: 3, unite: '', mieux: 'bas' },
+      { label: 'Score SUS', avant: 58, apres: 84, unite: '', mieux: 'haut', ecart: 'pts' }
+    ],
+    methode: 'Mesures issues de 8 tests non modérés sur Maze par version (prototype Figma), avec la même tâche : « Réserve un terrain pour mardi 20 h pour 10 joueurs ». Résultats de test, pas de production.',
+    citation: { texte: '« Là je vois direct où je peux jouer. Et je n’ai plus à courir après mes potes pour l’argent. »', auteur: 'Testeur, version finale' }
+  },
+
+  apprentissages: {
+    titre: 'Ce que je retiens, et ce que je ferais ensuite.',
+    points: [
+      ['Partir des données', 'Le funnel m’a évité de redessiner tout le parcours : le vrai blocage était un seul écran.'],
+      ['Tester tôt', 'La carte, que je trouvais évidente, a été abandonnée dès le premier test.'],
+      ['Prochaine étape', 'Mesurer en production avec un test A/B sur le paiement partagé.']
+    ]
+  },
+
+  suivant: { titre: 'WilliStudy', lien: '#' }
+};
+/* ===================================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const ph = (img, label) => `<div class="ph${img && img.cls ? ' ' + img.cls : ''}">${esc(label || '')}${img && img.src ? `<img src="${esc(img.src)}" alt="${esc(img.alt || label || '')}" loading="lazy">` : ''}</div>`;
+const sample = PROJET.exemple ? '<p class="sample">Contenu d’exemple fictif : remplace-le par ton projet.</p>' : '';
+const P = PROJET;
+
+document.getElementById('intro').innerHTML = `
+  <p class="label">${esc(P.type)}</p>
+  <h1>${esc(P.titre)}</h1>
+  <p class="lead">${esc(P.contexte)}</p>
+  ${sample}
+  <dl class="meta">${P.meta.map(([k, v]) => `<div><dt class="label">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  <figure class="cover">${ph(P.couverture, P.couverture.src ? '' : 'Capture de couverture — 2400 × 1500 px')}<figcaption class="cap">${esc(P.couverture.legende)}</figcaption></figure>`;
+
+document.getElementById('brief').innerHTML = [['Problème', P.enBref.probleme], ['Solution', P.enBref.solution], ['Résultat', P.enBref.resultat]]
+  .map(([k, v]) => `<div><span class="label">${k}</span><p>${esc(v)}</p></div>`).join('');
+
+document.getElementById('kpis').innerHTML = P.chiffres
+  .map(c => `<div class="kpi"><div class="v">${esc(c.valeur)}</div><div class="l">${esc(c.label)}</div><div class="d">${esc(c.detail)}</div></div>`).join('');
+
+const quote = q => q ? `<blockquote class="quote"><p>${esc(q.texte)}</p><cite>${esc(q.auteur)}</cite></blockquote>` : '';
+const list = rows => `<ul class="list">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>`;
+
+document.getElementById('probleme').innerHTML = `
+  <p class="label">Le problème</p>
+  <h2>${esc(P.probleme.titre)}</h2>
+  ${P.probleme.textes.map(t => `<p>${esc(t)}</p>`).join('')}
+  ${quote(P.probleme.citation)}
+  <div class="hmw"><span class="label">La question de départ</span><p>${esc(P.probleme.hmw)}</p></div>
+  <p class="label" style="margin-top:44px">Contraintes</p>
+  ${list(P.probleme.contraintes)}`;
+
+document.getElementById('demarche').innerHTML = `
+  <p class="label">La démarche</p>
+  <h2>${esc(P.demarche.titre)}</h2>
+  <p>${esc(P.demarche.texte)}</p>
+  ${list(P.demarche.methodes)}
+  <p class="label" style="margin-top:48px">Ce que j’ai appris</p>
+  <div class="insights">${P.demarche.insights.map(i => `<div class="insight"><span class="label">Insight</span><h3>${esc(i.titre)}</h3><p>${esc(i.texte)}</p></div>`).join('')}</div>`;
+
+document.getElementById('solution').innerHTML = `
+  <p class="label">La solution</p>
+  <h2>${esc(P.solution.titre)}</h2>
+  ${P.solution.decisions.map(d => `
+    <div class="decision">
+      <h3>${esc(d.titre)}</h3>
+      <div class="steps">
+        <div><span class="label">Insight</span><p>${esc(d.insight)}</p></div>
+        <div><span class="label">Décision</span><p>${esc(d.decision)}</p></div>
+      </div>
+      <div class="ba" style="--x:50%">
+        ${ph(d.avant, d.avant.src ? '' : d.avant.label)}
+        ${ph({ ...d.apres, cls: 'after' }, d.apres.src ? '' : d.apres.label)}
+        <span class="tag b">Avant</span><span class="tag a">Après</span>
+        <span class="line"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : ${esc(d.titre)}">
+      </div>
+    </div>`).join('')}
+  <p class="label" style="margin-top:64px">Itérations</p>
+  <ul class="iters">${P.solution.iterations.map(([v, c, r]) => `<li><span>${esc(v)}</span><span>${esc(c)}</span><span>${esc(r)}</span></li>`).join('')}</ul>`;
+
+const fmtVal = (v, u) => `${v}${u === '%' ? ' %' : u ? ' ' + u : ''}`;
+const delta = m => {
+  const d = m.apres - m.avant;
+  if (m.unite === '%' || m.ecart === 'pts') return `${d > 0 ? '+' : '−'}${Math.abs(d)} pts`;
+  const pct = Math.round(Math.abs(d) / m.avant * 100);
+  return `${d > 0 ? '+' : '−'}${pct} %`;
+};
+document.getElementById('resultats').innerHTML = `
+  <p class="label">Les résultats</p>
+  <h2>${esc(P.resultats.titre)}</h2>
+  <div class="results">${P.resultats.mesures.map(m => {
+    const max = Math.max(m.avant, m.apres);
+    return `<div class="res">
+      <div class="res-head"><span>${esc(m.label)}</span><span>${esc(delta(m))}</span></div>
+      <div class="row"><span>Avant</span><div class="track"><div class="fill" data-w="${m.avant / max * 100}"></div></div><b>${esc(fmtVal(m.avant, m.unite))}</b></div>
+      <div class="row after"><span>Après</span><div class="track"><div class="fill" data-w="${m.apres / max * 100}"></div></div><b>${esc(fmtVal(m.apres, m.unite))}</b></div>
+    </div>`;
+  }).join('')}</div>
+  <p class="method">Méthode — ${esc(P.resultats.methode)}</p>
+  ${quote(P.resultats.citation)}`;
+
+document.getElementById('apprentissages').innerHTML = `
+  <p class="label">Apprentissages</p>
+  <h2>${esc(P.apprentissages.titre)}</h2>
+  ${list(P.apprentissages.points)}`;
+
+const next = document.getElementById('next');
+next.href = P.suivant.lien; document.getElementById('next-top').href = P.suivant.lien;
+next.innerHTML = `<span class="label">Projet suivant</span><span class="t"><span>${esc(P.suivant.titre)}</span><i aria-hidden="true">→</i></span>`;
+
+// Sommaire avec section active
+const chaps = [['probleme', 'Problème'], ['demarche', 'Démarche'], ['solution', 'Solution'], ['resultats', 'Résultats'], ['apprentissages', 'Apprentissages']];
+const toc = document.getElementById('toc');
+toc.innerHTML = chaps.map(([id, t]) => `<li><a href="#${id}" data-id="${id}">${t}</a></li>`).join('');
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) toc.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.id === e.target.id)); });
+}, { rootMargin: '-40% 0px -55% 0px' });
+chaps.forEach(([id]) => spy.observe(document.getElementById(id)));
+
+// Comparateurs avant / après
+document.querySelectorAll('.ba input').forEach(r => r.addEventListener('input', () => r.parentElement.style.setProperty('--x', r.value + '%')));
+
+// Barres de résultats animées à l'arrivée
+const bars = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'); bars.unobserve(e.target); } });
+}, { threshold: .3 });
+document.querySelectorAll('.res').forEach(r => bars.observe(r));
+
+// Barre de progression de lecture
+const bar = document.getElementById('bar'), prog = document.getElementById('progress');
+const onScroll = () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+  bar.classList.toggle('scrolled', scrollY > 8);
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+}
+</script>
+</body>
+</html>
