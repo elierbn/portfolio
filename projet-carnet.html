@@ -4,23 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carnet — Étude de cas</title>
-<meta name="description" content="Étude de cas UX/UI : problème, démarche, solution et résultats.">
+<meta name="description" content="Étude de cas product design : problème, démarche, solution et résultats.">
 <meta name="color-scheme" content="light">
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<script src="js/boot.js"></script>
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/transition.css">
 <link rel="stylesheet" href="css/page.css">
 <link rel="stylesheet" href="css/projet.css">
 <link rel="stylesheet" href="css/overscroll.css">
 <script type="module" src="js/projet.js" data-projet="js/data/projet-carnet.js"></script>
-<script type="module" src="js/transition.js"></script>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="bar" id="bar">
   <div class="wrap">
-    <a class="back" href="projets.html" aria-label="Tous les projets"><span class="ico"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg></span></a>
-    <a class="me" href="index.html" aria-label="Accueil"><svg class="sig" viewBox="0 0 1260 960" role="img" aria-label="ER, signature">
+    <a class="back" href="index.html#projets" aria-label="Retour aux projets"><span class="ico"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></svg></span></a>
+    <a class="me" href="index.html" aria-label="Accueil"><svg class="sig" viewBox="0 0 1260 960" aria-hidden="true" focusable="false">
 <defs><mask id="sigm" maskUnits="userSpaceOnUse"><rect class="sig-wipe" x="0" y="0" width="1260" height="960" fill="#fff"/></mask></defs>
 <g mask="url(#sigm)"><g transform="translate(26 791) scale(1 -1)"><path transform="translate(0 0)" d="M61 -46Q-6 -46 -6.0 24.0Q-6 94 68.5 193.0Q143 292 254 347Q218 338 193 338Q122 338 122 393Q122 437 168.5 501.0Q215 565 287.0 625.5Q359 686 458.5 728.5Q558 771 652 771Q696 771 696 746Q696 703 595.5 625.0Q495 547 444 547Q430 547 430.0 562.5Q430 578 451.0 595.5Q472 613 477.5 613.0Q483 613 483.0 608.5Q483 604 473.5 598.0Q464 592 464.0 587.5Q464 583 468 583Q496 583 587.0 654.0Q678 725 678 752Q678 762 663 762Q580 762 485.5 715.5Q391 669 320.0 606.5Q249 544 202.0 480.0Q155 416 155 380Q155 349 191 349Q273 349 374 416Q389 425 404.5 435.5Q420 446 423.5 448.5Q427 451 430.0 451.0Q433 451 433 443V440Q433 431 356 386L330 370Q226 308 123.5 187.5Q21 67 21 6Q21 -29 62 -29Q126 -29 333 110L400 152Q407 156 415.0 156.0Q423 156 423.0 154.0Q423 152 420 150L348 106Q339 100 292.0 68.5Q245 37 225.0 24.5Q205 12 168 -8Q80 -46 63 -46Q62 -46 61 -46Z"/><path transform="translate(258.3 0)" d="M407 392 403 285Q413 272 435 272Q487 272 590.5 351.5Q694 431 777.5 531.5Q861 632 861 685Q861 726 806 726Q728 726 617.0 668.0Q506 610 397.0 519.5Q288 429 192.5 327.5Q97 226 37.5 128.5Q-22 31 -22 -30Q-22 -38 -15 -38Q14 -38 112.0 78.5Q210 195 300.5 325.5Q391 456 408 500Q411 507 414 507Q425 507 425.0 479.5Q425 452 420 445Q409 415 376 364Q299 243 157.5 96.0Q16 -51 -18 -51Q-34 -51 -34 -30Q-34 48 60.0 180.5Q154 313 284.5 435.5Q415 558 563.5 648.0Q712 738 810 738Q894 738 894 678Q894 631 842.0 557.5Q790 484 717.0 417.0Q644 350 558.0 302.0Q472 254 410 254Q405 254 402 255Q412 -41 499 -41Q529 -41 575.5 -22.5Q622 -4 654 15L686 34Q694 39 698.0 39.0Q702 39 702.0 35.5Q702 32 695 26Q681 17 659.0 3.0Q637 -11 582.0 -34.5Q527 -58 491.5 -58.0Q456 -58 432.0 -35.5Q408 -13 396 26Q373 96 373.0 191.5Q373 287 384.5 342.0Q396 397 405 397Q407 397 407 392Z"/></g></g>
 <path class="sig-swash" d="M90 925 C 420 880, 820 860, 1200 790" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" pathLength="1"/>
@@ -30,6 +28,7 @@
   <div class="progress" id="progress"></div>
 </header>
 
+<main id="contenu">
 <section class="intro wrap" id="intro"></section>
 
 <section class="wrap" aria-label="En bref">
@@ -47,6 +46,7 @@
     <section class="chap" id="apprentissages"></section>
   </article>
 </div>
+</main>
 
 </body>
 </html>

@@ -60,11 +60,4 @@ export function initAvatar(avatar, canvas, still) {
   video.addEventListener("ended", draw);
   video.addEventListener("loadeddata", () => { draw(); setTimeout(playOnce, 600); }, { once: true });
   video.load();
-
-  // Clic ou Entrée sur l'avatar : il refait coucou
-  const replay = () => { if (video.paused || video.ended) playOnce(); };
-  avatar.addEventListener("click", replay);
-  avatar.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); replay(); }
-  });
 }

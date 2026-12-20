@@ -20,6 +20,11 @@ export function initTimeline() {
   });
   const ROWS = finRangee.length;
   // Traits de séparation des années, à l'intérieur d'une barre (position en mois depuis le début de la barre).
+  // Pictogrammes (Phosphor, gras) : toque de diplômé pour une formation, mallette pour une expérience professionnelle
+  const ICONES = {
+    formation: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M249.8,85.49l-116-64a12,12,0,0,0-11.6,0l-116,64a12,12,0,0,0,0,21l21.8,12v47.76a19.89,19.89,0,0,0,5.09,13.32C46.63,194.7,77,220,128,220a136.88,136.88,0,0,0,40-5.75V240a12,12,0,0,0,24,0V204.12a119.53,119.53,0,0,0,30.91-24.51A19.89,19.89,0,0,0,228,166.29V118.53l21.8-12a12,12,0,0,0,0-21ZM128,45.71,219.16,96,186,114.3a1.88,1.88,0,0,1-.18-.12l-52-28.69a12,12,0,0,0-11.6,21l39,21.49L128,146.3,36.84,96ZM128,196c-40.42,0-64.65-19.07-76-31.27v-33l70.2,38.74a12,12,0,0,0,11.6,0L168,151.64v37.23A110.46,110.46,0,0,1,128,196Zm76-31.27a93.21,93.21,0,0,1-12,10.81V138.39l12-6.62Z"/></svg>`,
+    experience: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M100,100a12,12,0,0,1,12-12h32a12,12,0,0,1,0,24H112A12,12,0,0,1,100,100ZM236,68V196a20,20,0,0,1-20,20H40a20,20,0,0,1-20-20V68A20,20,0,0,1,40,48H76V40a28,28,0,0,1,28-28h48a28,28,0,0,1,28,28v8h36A20,20,0,0,1,236,68ZM100,48h56V40a4,4,0,0,0-4-4H104a4,4,0,0,0-4,4ZM44,72v35.23A180.06,180.06,0,0,0,128,128a180,180,0,0,0,84-20.78V72ZM212,192V133.94A204.27,204.27,0,0,1,128,152a204.21,204.21,0,0,1-84-18.06V192Z"/></svg>`,
+  };
   const seps = (it) => {
     const n = toN(it.fin) + 1 - toN(it.debut);
     let h = "";
@@ -69,7 +74,7 @@ export function initTimeline() {
     ITEMS.forEach((it, i) => {
       const x = (toN(it.debut) - A) * M;
       const y = LANE_OF[i] * LANE + (LANE - 52) / 2 + 8;
-      html += `<div class="tl-bar t-${it.type}${toN(it.fin) - toN(it.debut) < 4 ? " court" : ""}" data-i="${i}" style="left:${x}px;top:${y}px"><b>${esc(it.libelle ?? it.titre)}</b>${it.annees ? seps(it) : ""}</div>`;
+      html += `<div class="tl-bar t-${it.type}${toN(it.fin) - toN(it.debut) < 4 ? " court" : ""}" data-i="${i}" style="left:${x}px;top:${y}px"><b>${ICONES[it.type] ?? ""}<span>${esc(it.libelle ?? it.titre)}</span></b>${it.annees ? seps(it) : ""}</div>`;
       html += `<div class="tl-dash t-${it.type}" data-i="${i}" style="top:${y}px"></div>`;
     });
     html += `<div class="tl-head"><span class="tl-stamp"></span></div>`;
@@ -81,7 +86,7 @@ export function initTimeline() {
 
     const an = (n) => Math.floor(toN(n) / 12);
     cardsEl.innerHTML = GROUPES.map((g) =>
-      `<li class="tl-card${g.type === "experience" ? " exp" : ""}"><div class="tl-logo-slot">${g.logo ? `<img class="tl-logo${g.logoMarge ? " marge" : ""}" src="${esc(g.logo)}" alt="" loading="lazy">` : ""}</div><h3><span>${esc(g.nom)}</span><time>${an(g.debut)} — ${isCurrent(g) ? "aujourd’hui" : an(g.fin)}</time></h3><p>${esc(g.role)}</p></li>`
+      `<li class="tl-card${g.type === "experience" ? " exp" : ""}"><div class="tl-logo-slot">${g.logo ? `<img class="tl-logo${g.logoMarge ? " marge" : ""}" src="${esc(g.logo)}" alt="" loading="lazy" decoding="async">` : ""}</div><h3><span>${esc(g.nom)}</span><time>${an(g.debut)} — ${isCurrent(g) ? "aujourd’hui" : an(g.fin)}</time></h3><p>${esc(g.role)}</p></li>`
     ).join("");
     cards = [...cardsEl.children];
     frame();

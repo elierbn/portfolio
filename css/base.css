@@ -12,13 +12,14 @@
   --soft: #77746e;
   --line: rgba(28, 27, 25, 0.14);
   --fill: #f3f3f0; /* aplat gris clair : remplace les contours fins */
-  --accent: #7d8f2c;
+  --accent: #6b7c22;
   --pad: clamp(20px, 3.4vw, 56px);
   --ease: cubic-bezier(0.2, 0.75, 0.1, 1);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
-html, body { background: var(--bg); color: var(--ink); }
+html { background: var(--bg); }
+body { color: var(--ink); }
 body {
   font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   font-weight: 400;
@@ -57,3 +58,8 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
   .sig-wipe { transform: none; }
   .sig-swash { stroke-dashoffset: 0; }
 }
+
+/* Accessibilité : focus visible partout, lien d'évitement */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: var(--pad, 24px); top: 8px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff; transform: translateY(-200%); transition: transform 0.2s; }
+.skip:focus { transform: none; }

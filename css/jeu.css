@@ -1,0 +1,48 @@
+/* Page cachée jeu.html : match de foot sur toute la fenêtre. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { font-size: 1rem; line-height: 1.5; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+[hidden] { display: none !important; }
+
+#terrain { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+/* Tableau d'affichage suspendu au-dessus de la tribune */
+.tableau { --u: min(1.15vw, 1.9vh, 17px); position: fixed; top: calc(var(--u) * 2); left: 50%; z-index: 1; transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 1); padding: calc(var(--u) * 0.9) calc(var(--u) * 1.4); border-radius: calc(var(--u) * 1.4); background: #11163a; color: #fff; }
+.tableau::before, .tableau::after { content: ""; position: absolute; bottom: 100%; width: calc(var(--u) * 0.6); height: 100vh; background: #11163a; }
+.tableau::before { left: 18%; }
+.tableau::after { right: 18%; }
+.camp { width: max(72px, calc(var(--u) * 8)); display: grid; justify-items: center; line-height: 1.2; font-size: max(16px, calc(var(--u) * 1.2)); }
+.camp span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.camp canvas { width: calc(var(--u) * 5.2); height: calc(var(--u) * 5.2); }
+.led { height: calc(var(--u) * 7); width: auto; border-radius: calc(var(--u) * 0.6); background: #070a1f; }
+.led-temps { height: calc(var(--u) * 5); }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Écrans (pause, fin) : même habillage que le tableau d'affichage */
+.ecran { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; padding: 72px var(--pad) 24px; overflow: auto; }
+.erreur { max-width: 30em; padding: 24px 32px; border-radius: 24px; background: #11163a; color: #fff; text-align: center; }
+.ecran.fin { place-items: start center; padding-top: 27vh; } /* au-dessus du podium */
+/* Pause : quitter, reprendre, recommencer, en points lumineux comme le score */
+.pause { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
+.pause > * { display: block; padding: 10px; border: 0; border-radius: 22px; background: #11163a; cursor: pointer; transition: background 0.3s; }
+.pause > :hover { background: #323c86; }
+.pause > :focus-visible { outline: 2px solid #ffd23f; outline-offset: 3px; }
+@media (max-width: 480px) { .pause canvas { max-width: 25vw; max-height: 25vw; } }
+.pause canvas { display: block; width: auto; height: clamp(70px, 13vh, 110px); border-radius: 14px; background: #070a1f; }
+.pause .reprendre canvas { height: clamp(96px, 18vh, 150px); }
+
+/* Rappel des touches, sur la pelouse ; inutile avec les boutons tactiles */
+.legende { position: fixed; right: 18px; bottom: 14px; z-index: 1; display: flex; gap: 22px; padding: 9px 20px 9px 10px; border-radius: 18px; background: #11163a; color: #fff; list-style: none; pointer-events: none; }
+.legende li { display: flex; align-items: center; gap: 5px; }
+.legende kbd:last-of-type { margin-right: 5px; }
+kbd { display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 10px 4px; border-radius: 10px; background: #323c86; box-shadow: inset 0 -4px #1f2760; color: #ffd23f; font: inherit; line-height: 1; }
+kbd svg { width: 16px; height: 16px; }
+.tactile .legende { display: none; }
+@media (max-width: 700px), (max-height: 480px) { .legende { display: none; } } /* elle couvrirait les joueurs */
+
+/* Commandes tactiles */
+.manette { display: none; }
+.tactile .manette { position: fixed; inset: auto 0 0; z-index: 1; display: flex; justify-content: space-between; padding: 0 max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.manette div { display: flex; gap: 12px; }
+.manette button { display: grid; place-items: center; width: 72px; height: 72px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font: inherit; touch-action: none; }
+.manette button:active { background: var(--ink); color: #fff; }
+.manette svg { width: 24px; height: 24px; }

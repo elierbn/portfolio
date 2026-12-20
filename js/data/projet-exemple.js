@@ -5,11 +5,11 @@ export const PROJET = {
   titre: 'Réserver un terrain de foot en une minute au lieu de deux',
   contexte: "Kickoff est une application de réservation de terrains de foot à 5. Les joueurs abandonnaient la réservation en cours de route : trop d'étapes, des créneaux difficiles à comparer et un paiement à partager entre amis qui se faisait en dehors de l'app.",
   meta: [
-    ['Rôle', 'UX/UI designer (solo)'],
+    ['Rôle', 'Product designer (solo)'],
     ['Équipe', '1 développeur, 1 PO'],
     ['Outils', 'Figma, Maze, Hotjar'],
   ],
-  couverture: { src: 'assets/projets/kickoff/cover.svg', alt: "Écran d'accueil de Kickoff", legende: 'Écran de recherche de créneaux, version finale.' },
+  couverture: { src: "", alt: "Écran d'accueil de Kickoff", legende: 'Écran de recherche de créneaux, version finale.' },
 
   enBref: {
     probleme: '62 % des réservations commencées n’allaient pas jusqu’au paiement.',
@@ -61,22 +61,22 @@ export const PROJET = {
         titre: 'Une recherche par horaire, tous clubs confondus',
         insight: 'Les joueurs pensent « quand » avant « où ».',
         decision: 'La recherche démarre par le jour et l’heure, puis liste tous les terrains libres triés par distance.',
-        avant: { src: 'assets/projets/kickoff/1-avant.svg', label: 'Avant : choix du club en premier' },
-        apres: { src: 'assets/projets/kickoff/1-apres.svg', label: 'Après : créneaux de tous les clubs' }
+        avant: { src: "", label: 'Avant : choix du club en premier' },
+        apres: { src: "", label: 'Après : créneaux de tous les clubs' }
       },
       {
         titre: 'Le paiement partagé directement dans l’app',
         insight: 'L’organisateur hésite à avancer l’argent pour toute l’équipe.',
         decision: 'L’organisateur réserve en payant sa part et envoie un lien aux autres joueurs, qui paient la leur.',
-        avant: { src: 'assets/projets/kickoff/2-avant.svg', label: 'Avant : paiement total par une personne' },
-        apres: { src: 'assets/projets/kickoff/2-apres.svg', label: 'Après : chacun paie sa part' }
+        avant: { src: "", label: 'Avant : paiement total par une personne' },
+        apres: { src: "", label: 'Après : chacun paie sa part' }
       },
       {
         titre: 'Les options déplacées dans le récapitulatif',
         insight: 'L’écran d’options faisait croire à une étape payante obligatoire.',
         decision: 'Les options deviennent une ligne facultative du récapitulatif : 7 écrans passent à 3.',
-        avant: { src: 'assets/projets/kickoff/3-avant.svg', label: 'Avant : écran d’options dédié' },
-        apres: { src: 'assets/projets/kickoff/3-apres.svg', label: 'Après : options dans le récap' }
+        avant: { src: "", label: 'Avant : écran d’options dédié' },
+        apres: { src: "", label: 'Après : options dans le récap' }
       }
     ],
     iterations: [

@@ -6,7 +6,7 @@ export const PROJET = {
   "meta": [
     [
       "Rôle",
-      "UX/UI designer (solo)"
+      "Product designer (solo)"
     ],
     [
       "Équipe",
@@ -18,7 +18,7 @@ export const PROJET = {
     ]
   ],
   "couverture": {
-    "src": "assets/projets/carnet/cover.svg",
+    "src": "",
     "alt": "Écrans de l’application Carnet",
     "legende": "Page d’accueil, carte du voyage et liste des étapes."
   },
@@ -110,12 +110,12 @@ export const PROJET = {
         "insight": "Un seul contributeur remplit le carnet.",
         "decision": "Les photos du groupe s’ajoutent automatiquement au fil, triées par moment et par lieu.",
         "avant": {
-          "src": "assets/projets/carnet/1-avant.svg",
+          "src": "",
           "alt": "Avant : carnet rempli à la main",
           "label": "Avant : carnet rempli à la main"
         },
         "apres": {
-          "src": "assets/projets/carnet/1-apres.svg",
+          "src": "",
           "alt": "Après : fil alimenté par le groupe",
           "label": "Après : fil alimenté par le groupe"
         }
@@ -125,12 +125,12 @@ export const PROJET = {
         "insight": "On retrouve un souvenir par son lieu.",
         "decision": "La carte devient l’écran principal : chaque point ouvre les souvenirs de l’endroit.",
         "avant": {
-          "src": "assets/projets/carnet/2-avant.svg",
+          "src": "",
           "alt": "Avant : liste de dates",
           "label": "Avant : liste de dates"
         },
         "apres": {
-          "src": "assets/projets/carnet/2-apres.svg",
+          "src": "",
           "alt": "Après : carte des lieux",
           "label": "Après : carte des lieux"
         }
@@ -140,12 +140,12 @@ export const PROJET = {
         "insight": "Les contenus ajoutés hors connexion se perdent.",
         "decision": "Tout est enregistré sur l’appareil puis synchronisé au retour du réseau, avec un état visible.",
         "avant": {
-          "src": "assets/projets/carnet/3-avant.svg",
+          "src": "",
           "alt": "Avant : envoi qui échoue",
           "label": "Avant : envoi qui échoue"
         },
         "apres": {
-          "src": "assets/projets/carnet/3-apres.svg",
+          "src": "",
           "alt": "Après : file d’attente visible",
           "label": "Après : file d’attente visible"
         }

@@ -6,7 +6,7 @@ export const PROJET = {
   "meta": [
     [
       "Rôle",
-      "UX/UI designer"
+      "Product designer"
     ],
     [
       "Équipe",
@@ -18,7 +18,7 @@ export const PROJET = {
     ]
   ],
   "couverture": {
-    "src": "assets/projets/relais/cover.svg",
+    "src": "",
     "alt": "Écrans du site Relais",
     "legende": "Liste des colis, carte des points relais et confirmation de retrait."
   },
@@ -110,12 +110,12 @@ export const PROJET = {
         "insight": "On veut une date, pas un statut.",
         "decision": "Tous les colis apparaissent dans une seule liste, avec la date d’arrivée en premier.",
         "avant": {
-          "src": "assets/projets/relais/1-avant.svg",
+          "src": "",
           "alt": "Avant : un lien par transporteur",
           "label": "Avant : un lien par transporteur"
         },
         "apres": {
-          "src": "assets/projets/relais/1-apres.svg",
+          "src": "",
           "alt": "Après : liste unique par date",
           "label": "Après : liste unique par date"
         }
@@ -125,12 +125,12 @@ export const PROJET = {
         "insight": "Les horaires décident du retrait.",
         "decision": "Le point relais s’affiche sur une carte avec son état d’ouverture et la distance à pied.",
         "avant": {
-          "src": "assets/projets/relais/2-avant.svg",
+          "src": "",
           "alt": "Avant : adresse en texte",
           "label": "Avant : adresse en texte"
         },
         "apres": {
-          "src": "assets/projets/relais/2-apres.svg",
+          "src": "",
           "alt": "Après : carte avec horaires",
           "label": "Après : carte avec horaires"
         }
@@ -140,12 +140,12 @@ export const PROJET = {
         "insight": "Les retraits échouent par oubli de justificatif.",
         "decision": "Le code de retrait est visible dès l’ouverture du colis, avec un bouton « J’ai récupéré mon colis ».",
         "avant": {
-          "src": "assets/projets/relais/3-avant.svg",
+          "src": "",
           "alt": "Avant : code dans un e-mail",
           "label": "Avant : code dans un e-mail"
         },
         "apres": {
-          "src": "assets/projets/relais/3-apres.svg",
+          "src": "",
           "alt": "Après : code et confirmation",
           "label": "Après : code et confirmation"
         }

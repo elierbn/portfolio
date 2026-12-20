@@ -1,4 +1,4 @@
-# Portfolio UX/UI
+# Portfolio product design
 
 Site statique, sans build : publié tel quel par GitHub Pages.
 

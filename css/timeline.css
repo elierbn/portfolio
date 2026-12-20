@@ -4,9 +4,6 @@
 
 .tl-top { position: absolute; z-index: 3; top: clamp(28px, 5vh, 56px); left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
 .tl-top h2 { font: 300 clamp(36px, 4.6vw, 72px) / 1 "Hanken Grotesk", sans-serif; letter-spacing: -0.025em; }
-.tl-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; list-style: none; }
-.tl-legend li::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 10px; border-radius: 4px; background: var(--ink); }
-.tl-legend li.exp::before { background: var(--accent); }
 
 .tl-stage { position: absolute; inset: 0; z-index: 1; perspective: 1400px; perspective-origin: 50% 20%; }
 .tl-plane { position: absolute; left: 0; top: 46%; transform-style: preserve-3d; will-change: transform; }
@@ -17,16 +14,15 @@
 .tl-y.alt { background: var(--fill); }
 .tl-y span { position: absolute; top: 14px; left: 16px; font: 300 clamp(22px, 2vw, 30px) / 1 "Hanken Grotesk", sans-serif; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
 
-/* Barres pleines : noir pour les formations, olive pour les expériences professionnelles */
+/* Barres pleines noires ; le pictogramme (toque / mallette) distingue formation et expérience */
 .tl-bar { position: absolute; height: 48px; width: 0; display: flex; align-items: center; overflow: hidden; border-radius: 12px; background: var(--ink); color: #fff; }
-.tl-bar.t-experience { background: var(--accent); }
 /* Barre courte (stage) : libellé sur une seule ligne, rogné tant que la barre grandit */
-.tl-bar.court b { padding: 0 12px; }
-.tl-bar b { font-weight: 400; font-size: 1rem; padding: 0 20px; white-space: nowrap; }
+.tl-bar.court b { padding: 0 6px; gap: 6px; }
+.tl-bar b { display: flex; align-items: center; gap: 10px; font-weight: 400; font-size: 1rem; padding: 0 20px; white-space: nowrap; }
+.tl-bar b svg { flex: none; width: 18px; height: 18px; }
 .tl-sep { position: absolute; top: 0; bottom: 0; width: 4px; background: #fff; }
 .tl-an { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 24px; font: 400 1rem / 1 "Hanken Grotesk", sans-serif; font-style: normal; white-space: nowrap; opacity: 0.7; }
 .tl-dash { position: absolute; height: 48px; border-radius: 0 12px 12px 0; background: #d8d8d4; opacity: 0; transition: opacity 0.4s; }
-.tl-dash.t-experience { background: rgba(125, 143, 44, 0.3); }
 
 /* Curseur : trait plein et pastille avec le mois courant */
 .tl-head { position: absolute; top: -64px; bottom: -24px; width: 2px; margin-left: -1px; background: var(--ink); }

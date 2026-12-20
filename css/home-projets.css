@@ -3,10 +3,6 @@
 .hp-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, 5vh, 56px); }
 .hp-top { padding: 0 var(--pad); display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
 .hp-top h2 { font: 300 clamp(36px, 4.6vw, 72px) / 1 "Hanken Grotesk", sans-serif; letter-spacing: -0.025em; }
-.hp-all { display: inline-flex; align-items: center; gap: 12px; padding: 6px 6px 6px 24px; border-radius: 999px; background: var(--ink); color: #fff; white-space: nowrap; transition: background 0.3s; }
-.hp-all .ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--ink); }
-.hp-all:hover { background: var(--accent); }
-.hp-all .ico svg { width: 20px; height: 20px; }
 
 .hp-list { list-style: none; display: flex; gap: clamp(16px, 2vw, 32px); padding: 0 var(--pad); width: max-content; will-change: transform; }
 .hp-card { flex: none; width: clamp(300px, 44vw, 680px); }

@@ -3,10 +3,11 @@ import { esc } from "./utils.js";
 import { initOverscroll } from "./overscroll.js";
 import { PROJETS } from "./data/projets.js";
 
+
 const src = document.querySelector("script[data-projet]").dataset.projet;
 const { PROJET: P } = await import(new URL(src, location.href));
 
-const ph = (img, label) => `<div class="ph${img && img.cls ? ' ' + img.cls : ''}">${esc(label || '')}${img && img.src ? `<img src="${esc(img.src)}" alt="${esc(img.alt || label || '')}" loading="lazy">` : ''}</div>`;
+const ph = (img, label) => `<div class="ph${img && img.cls ? ' ' + img.cls : ''}">${esc(label || '')}${img && img.src ? `<img src="${esc(img.src)}" alt="${esc(img.alt || label || '')}" loading="lazy" decoding="async">` : ''}</div>`;
 
 document.getElementById('intro').innerHTML = `
   <p class="label">${esc(P.type)}</p>
@@ -88,13 +89,13 @@ document.getElementById('apprentissages').innerHTML = `
   <h2>${esc(P.apprentissages.titre)}</h2>
   ${list(P.apprentissages.points)}`;
 
-// Voisins dans l'ordre de js/data/projets.js ; après le dernier projet, retour à la liste.
+// Voisins dans l'ordre de js/data/projets.js ; après le dernier projet, retour à la section Projets de l'accueil.
 const page = location.pathname.split('/').pop();
 const i = PROJETS.findIndex(p => p.lien === page);
 const voisin = (p, label) => p && { ...p, label };
 initOverscroll(
   voisin(PROJETS[i - 1], 'Projet précédent'),
-  voisin(PROJETS[i + 1], 'Projet suivant') || { titre: 'Tous les projets', lien: 'projets.html', label: 'Tous les projets' }
+  voisin(PROJETS[i + 1], 'Projet suivant') || { titre: 'Mes projets', lien: 'index.html#projets', label: 'Retour aux projets' }
 );
 
 // Sommaire avec section active
